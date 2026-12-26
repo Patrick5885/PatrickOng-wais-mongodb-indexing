@@ -47,7 +47,7 @@ for s in ST:
     print(s, " -> ".join(f"{v:.2f}" for v in vals), f"growth {vals[-1]/vals[0]:.1f}x")
 
 
-print(f"\n=== TABLE VI: cost at {int(N):,} ===")
+write_size = int(W[ST[0]]["size"])
 
 # The original benchmark log records total index size.
 # Additional secondary index size is calculated against
@@ -56,6 +56,11 @@ sm = {
     s: st(s, "total_index_mb") - st("S0_NoIndex", "total_index_mb")
     for s in ST
 }
+
+print(
+    f"\n=== TABLE VI: index cost at {int(N):,} docs "
+    f"(write throughput measured separately at {write_size:,} docs) ==="
+)
 
 for s in ST:
     print(

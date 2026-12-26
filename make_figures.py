@@ -107,7 +107,7 @@ a1.set_ylabel("Additional index size (MB)", fontsize=7); a1.set_title("(a) Stora
 W = {r["strategy"]: r for r in read("write_results.csv")}
 a2.bar(names, [float(W[s]["insert_mean"]) / 1000 for s in STRAT], color=[COLOR[s] for s in STRAT],
        yerr=[float(W[s]["insert_sd"]) / 1000 for s in STRAT], error_kw={"elinewidth": 0.8, "ecolor": TXT2, "capsize": 2})
-a2.set_ylabel("Inserts (k docs/s, mean of 5)", fontsize=7); a2.set_title("(b) Write throughput", fontsize=7.5, color=TXT, loc="left")
+a2.set_ylabel("Inserts (k docs/s)", fontsize=7); a2.set_title("(b) Write throughput (365K docs)", fontsize=7.5, color=TXT, loc="left")
 sd = [0] * 4 + [float(W[s]["insert_sd"]) / 1000 for s in STRAT]
 for a, off in ((a1, [0] * 4), (a2, sd[4:])):
     a.tick_params(axis="x", labelsize=6.5)
