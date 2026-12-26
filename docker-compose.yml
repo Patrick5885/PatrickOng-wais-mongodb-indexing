@@ -1,0 +1,17 @@
+services:
+  mongo:
+    image: mongo:8.0
+    container_name: wais-mongo
+    command: ["mongod", "--wiredTigerCacheSizeGB", "1"]
+    ports: ["27017:27017"]
+    volumes: ["mongo-data:/data/db"]
+  mongo-auth:
+    image: mongo:8.0
+    container_name: wais-mongo-auth
+    command: ["mongod", "--auth"]
+    ports: ["27018:27017"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: ChangeMe_Admin123
+volumes:
+  mongo-data:

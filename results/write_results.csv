@@ -1,0 +1,5 @@
+size,strategy,total_indexes,insert_mean,insert_sd,update_mean,update_sd
+1000000,S0_NoIndex,2,58155.5,5062.9,1868.7,249.2
+1000000,S1_SingleField,8,23296.8,4188.9,1314.9,51.8
+1000000,S2_NaiveCompound,7,7728.0,2460.1,1244.2,98.4
+1000000,S3_WAIS,6,24745.9,3193.9,1337.6,78.3

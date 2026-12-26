@@ -1,0 +1,165 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "shop_bench.orders",
+    "parsedQuery": {
+      "$and": [
+        { "customer_id": { "$eq": 1234 } },
+        {
+          "order_date": {
+            "$gte": "2025-12-01T00:00:00.000Z"
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "56AD843E",
+    "planCacheShapeHash": "56AD843E",
+    "planCacheKey": "32BF7D83",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_COVERED",
+      "transformBy": {
+        "_id": 0,
+        "order_date": 1,
+        "amount": 1
+      },
+      "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+          "customer_id": 1,
+          "order_date": -1,
+          "amount": 1
+        },
+        "indexName": "w_cust_date_amt",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "customer_id": [],
+          "order_date": [],
+          "amount": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "customer_id": ["[1234, 1234]"],
+          "order_date": [
+            "[new Date(9223372036854775807), new Date(1764547200000)]"
+          ],
+          "amount": ["[MinKey, MaxKey]"]
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 8,
+    "executionTimeMillis": 0,
+    "totalKeysExamined": 8,
+    "totalDocsExamined": 0,
+    "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_COVERED",
+      "nReturned": 8,
+      "executionTimeMillisEstimate": 0,
+      "works": 9,
+      "advanced": 8,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": 0,
+        "order_date": 1,
+        "amount": 1
+      },
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 8,
+        "executionTimeMillisEstimate": 0,
+        "works": 9,
+        "advanced": 8,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "keyPattern": {
+          "customer_id": 1,
+          "order_date": -1,
+          "amount": 1
+        },
+        "indexName": "w_cust_date_amt",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "customer_id": [],
+          "order_date": [],
+          "amount": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "customer_id": ["[1234, 1234]"],
+          "order_date": [
+            "[new Date(9223372036854775807), new Date(1764547200000)]"
+          ],
+          "amount": ["[MinKey, MaxKey]"]
+        },
+        "keysExamined": 8,
+        "seeks": 1,
+        "dupsTested": 0,
+        "dupsDropped": 0
+      }
+    }
+  },
+  "queryShapeHash": "5F27E57C692F3501F1B56C16344CDDA962EA3F1F290B6F0205B5B59BCF1C48B3",
+  "command": {
+    "find": "orders",
+    "filter": {
+      "customer_id": 1234,
+      "order_date": {
+        "$gte": "2025-12-01T00:00:00.000Z"
+      }
+    },
+    "projection": {
+      "_id": 0,
+      "order_date": 1,
+      "amount": 1
+    },
+    "skip": 0,
+    "limit": 0,
+    "maxTimeMS": 60000,
+    "$db": "shop_bench"
+  },
+  "serverInfo": {
+    "host": "441db8afea1a",
+    "port": 27017,
+    "version": "8.0.40",
+    "gitVersion": "64a02417d09c0fed482bc8ac72ac57125884961e"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1
+}

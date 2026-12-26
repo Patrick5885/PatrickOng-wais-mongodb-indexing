@@ -1,0 +1,296 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "shop_bench.orders",
+    "parsedQuery": {
+      "$and": [
+        { "region": { "$eq": "Central" } },
+        {
+          "order_date": {
+            "$gte": "2026-11-24T00:00:00.000Z"
+          }
+        },
+        {
+          "status": {
+            "$in": ["pending", "processing"]
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "6E2E5FD1",
+    "planCacheShapeHash": "6E2E5FD1",
+    "planCacheKey": "F6F10C83",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "LIMIT",
+      "limitAmount": 100,
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "SORT_MERGE",
+          "sortPattern": { "order_date": -1 },
+          "inputStages": [
+            {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "status": 1,
+                "region": 1,
+                "order_date": -1,
+                "amount": 1
+              },
+              "indexName": "w_open_status_region_date_amt",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "status": [],
+                "region": [],
+                "order_date": [],
+                "amount": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": true,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "status": [
+                  "[\"pending\", \"pending\"]"
+                ],
+                "region": [
+                  "[\"Central\", \"Central\"]"
+                ],
+                "order_date": [
+                  "[new Date(9223372036854775807), new Date(1795478400000)]"
+                ],
+                "amount": ["[MinKey, MaxKey]"]
+              }
+            },
+            {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "status": 1,
+                "region": 1,
+                "order_date": -1,
+                "amount": 1
+              },
+              "indexName": "w_open_status_region_date_amt",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "status": [],
+                "region": [],
+                "order_date": [],
+                "amount": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": true,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "status": [
+                  "[\"processing\", \"processing\"]"
+                ],
+                "region": [
+                  "[\"Central\", \"Central\"]"
+                ],
+                "order_date": [
+                  "[new Date(9223372036854775807), new Date(1795478400000)]"
+                ],
+                "amount": ["[MinKey, MaxKey]"]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 100,
+    "executionTimeMillis": 0,
+    "totalKeysExamined": 101,
+    "totalDocsExamined": 100,
+    "executionStages": {
+      "isCached": false,
+      "stage": "LIMIT",
+      "nReturned": 100,
+      "executionTimeMillisEstimate": 0,
+      "works": 202,
+      "advanced": 100,
+      "needTime": 101,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "limitAmount": 100,
+      "inputStage": {
+        "stage": "FETCH",
+        "nReturned": 100,
+        "executionTimeMillisEstimate": 0,
+        "works": 201,
+        "advanced": 100,
+        "needTime": 101,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 0,
+        "docsExamined": 100,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "SORT_MERGE",
+          "nReturned": 100,
+          "executionTimeMillisEstimate": 0,
+          "works": 201,
+          "advanced": 100,
+          "needTime": 101,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 0,
+          "sortPattern": { "order_date": -1 },
+          "dupsTested": 0,
+          "dupsDropped": 0,
+          "inputStages": [
+            {
+              "stage": "IXSCAN",
+              "nReturned": 46,
+              "executionTimeMillisEstimate": 0,
+              "works": 46,
+              "advanced": 46,
+              "needTime": 0,
+              "needYield": 0,
+              "saveState": 0,
+              "restoreState": 0,
+              "isEOF": 0,
+              "keyPattern": {
+                "status": 1,
+                "region": 1,
+                "order_date": -1,
+                "amount": 1
+              },
+              "indexName": "w_open_status_region_date_amt",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "status": [],
+                "region": [],
+                "order_date": [],
+                "amount": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": true,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "status": [
+                  "[\"pending\", \"pending\"]"
+                ],
+                "region": [
+                  "[\"Central\", \"Central\"]"
+                ],
+                "order_date": [
+                  "[new Date(9223372036854775807), new Date(1795478400000)]"
+                ],
+                "amount": ["[MinKey, MaxKey]"]
+              },
+              "keysExamined": 46,
+              "seeks": 1,
+              "dupsTested": 0,
+              "dupsDropped": 0
+            },
+            {
+              "stage": "IXSCAN",
+              "nReturned": 55,
+              "executionTimeMillisEstimate": 0,
+              "works": 55,
+              "advanced": 55,
+              "needTime": 0,
+              "needYield": 0,
+              "saveState": 0,
+              "restoreState": 0,
+              "isEOF": 0,
+              "keyPattern": {
+                "status": 1,
+                "region": 1,
+                "order_date": -1,
+                "amount": 1
+              },
+              "indexName": "w_open_status_region_date_amt",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "status": [],
+                "region": [],
+                "order_date": [],
+                "amount": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": true,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "status": [
+                  "[\"processing\", \"processing\"]"
+                ],
+                "region": [
+                  "[\"Central\", \"Central\"]"
+                ],
+                "order_date": [
+                  "[new Date(9223372036854775807), new Date(1795478400000)]"
+                ],
+                "amount": ["[MinKey, MaxKey]"]
+              },
+              "keysExamined": 55,
+              "seeks": 1,
+              "dupsTested": 0,
+              "dupsDropped": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "queryShapeHash": "075FA0998ADDA34854C36C642C9D9576968E90C5BE997876CB393354599424BA",
+  "command": {
+    "find": "orders",
+    "filter": {
+      "status": {
+        "$in": ["pending", "processing"]
+      },
+      "region": "Central",
+      "order_date": {
+        "$gte": "2026-11-24T00:00:00.000Z"
+      }
+    },
+    "sort": { "order_date": -1 },
+    "skip": 0,
+    "limit": 100,
+    "maxTimeMS": 60000,
+    "$db": "shop_bench"
+  },
+  "serverInfo": {
+    "host": "441db8afea1a",
+    "port": 27017,
+    "version": "8.0.40",
+    "gitVersion": "64a02417d09c0fed482bc8ac72ac57125884961e"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1
+}

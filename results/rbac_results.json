@@ -1,0 +1,23 @@
+{
+  "app_service": {
+    "find orders": "ALLOWED",
+    "insert order": "ALLOWED",
+    "create index": "ALLOWED",
+    "drop a collection": "ALLOWED",
+    "read other collection": "ALLOWED"
+  },
+  "analyst": {
+    "find orders": "ALLOWED",
+    "insert order": "DENIED (code 13: Unauthorized)",
+    "create index": "DENIED (code 13: Unauthorized)",
+    "drop a collection": "DENIED (code 13: Unauthorized)",
+    "read other collection": "DENIED (code 13: Unauthorized)"
+  },
+  "dba_index": {
+    "find orders": "DENIED (code 13: Unauthorized)",
+    "insert order": "DENIED (code 13: Unauthorized)",
+    "create index": "ALLOWED",
+    "drop a collection": "DENIED (code 13: Unauthorized)",
+    "read other collection": "DENIED (code 13: Unauthorized)"
+  }
+}

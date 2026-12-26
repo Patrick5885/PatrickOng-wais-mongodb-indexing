@@ -1,0 +1,15 @@
+{
+  "insert_docs_per_s_no_validator": 67667.6,
+  "insert_docs_per_s_with_validator": 56673.3,
+  "validator_overhead_pct": 16.25,
+  "schema_validation_cases": {
+    "negative_amount": "REJECTED code=121 (Document failed validation)",
+    "unknown_status": "REJECTED code=121 (Document failed validation)",
+    "missing_customer": "REJECTED code=121 (Document failed validation)",
+    "bad_order_no_format": "REJECTED code=121 (Document failed validation)"
+  },
+  "duplicate_order_no": "REJECTED code=11000 (E11000 duplicate key)",
+  "partial_index_used_for_pending": true,
+  "partial_index_used_for_delivered": false,
+  "partial_index_covers_pct_of_docs": 14.16
+}
