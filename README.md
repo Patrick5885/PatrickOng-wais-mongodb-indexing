@@ -30,7 +30,7 @@ Metrics: mean/p50/p95 latency, keys & docs examined (explain), index size, build
 insert & update throughput, plus integrity ($jsonSchema, unique index) and RBAC tests.
 
 ## Run it
-
+```
 docker compose up -d                  # MongoDB 8.0 on :27017 and an --auth instance on :27018
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -38,6 +38,7 @@ python run_benchmark.py --sizes 100000 500000 1000000 --runs 30   # ~15-30 min
 python integrity_demo.py
 python rbac_demo.py
 python make_figures.py
+```
 
 Outputs land in `results/` (CSV/JSON + log) and `figures/` (300-dpi PNGs).
 Set `MONGO_URI` / `AUTH_URI` to point at another server (e.g. MongoDB Atlas free tier).
