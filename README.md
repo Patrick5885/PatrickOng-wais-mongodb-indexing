@@ -1,5 +1,7 @@
 # WAIS: Workload-Aware Index Strategy for MongoDB
 
+**MAY CHECK EVIDENCE FILES FOR SCREENSHOT AS EVIDENCE DURING THE EXPERIMENT**
+
 Code, data generator and results for the SEG2102 report *"Workload-Aware Compound and Partial
 Indexing in MongoDB: Balancing Retrieval Latency, Storage Overhead and Write Cost in a Document Database"*.
 
